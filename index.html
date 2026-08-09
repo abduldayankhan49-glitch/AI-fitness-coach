@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Fitness Coach</title>
+
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+<!-- ================= LOGIN PAGE ================= -->
+
+<section id="loginPage" class="auth-page">
+
+    <div class="auth-card">
+
+        <div class="logo">AI</div>
+
+        <h1>AI Fitness Coach</h1>
+
+        <p class="muted">
+            Your personal fitness & wellness assistant
+        </p>
+
+        <form id="loginForm">
+
+            <label>
+                Email
+                <input
+                    type="email"
+                    id="loginEmail"
+                    placeholder="you@example.com"
+                    required
+                >
+            </label>
+
+            <label>
+                Password
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="••••••••"
+                    required
+                >
+            </label>
+
+            <div class="form-between">
+
+                <label class="remember">
+                    <input type="checkbox" id="rememberMe">
+                    Remember me
+                </label>
+
+                <button
+                    type="button"
+                    class="link-btn"
+                    id="forgotBtn"
+                >
+                    Forgot password?
+                </button>
+
+            </div>
+
+            <button class="primary full" type="submit">
+                Login
+            </button>
+
+        </form>
+
+        <div class="demo-box">
+
+            <strong>Demo Login</strong>
+
+            <span>Email: demo@aifitness.com</span>
+
+            <span>Password: 123456</span>
+
+        </div>
+
+        <p class="switch-text">
+
+            Don't have an account?
+
+            <button
+                class="link-btn"
+                id="showSignup"
+            >
+                Create account
+            </button>
+
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SIGNUP PAGE ================= -->
+
+<section id="signupPage" class="auth-page hidden">
+
+    <div class="auth-card">
+
+        <div class="logo">AI</div>
+
+        <h1>Create Account</h1>
+
+        <p class="muted">
+            Start your personalized fitness journey
+        </p>
+
+        <form id="signupForm">
+
+            <label>
+                Full Name
+                <input
+                    type="text"
+                    id="signupName"
+                    placeholder="Your name"
+                    required
+                >
+            </label>
+
+            <label>
+                Email
+                <input
+                    type="email"
+                    id="signupEmail"
+                    placeholder="you@example.com"
+                    required
+                >
+            </label>
+
+            <label>
+                Password
+                <input
+                    type="password"
+                    id="signupPassword"
+                    placeholder="At least 6 characters"
+                    minlength="6"
+                    required
+                >
+            </label>
+
+            <label>
+                Confirm Password
+                <input
+                    type="password"
+                    id="signupConfirm"
+                    placeholder="Repeat password"
+                    required
+                >
+            </label>
+
+            <button
+                class="primary full"
+                type="submit"
+            >
+                Create Account
+            </button>
+
+        </form>
+
+        <p class="switch-text">
+
+            Already have an account?
+
+            <button
+                class="link-btn"
+                id="showLogin"
+            >
+                Login
+            </button>
+
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= MAIN APP ================= -->
+
+<div id="app" class="hidden">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+
+            <div class="small-logo">
+                AI
+            </div>
+
+            <span>
+                AI Fitness Coach
+            </span>
+
+        </div>
+
+
+        <nav>
+
+            <button
+                class="nav-item active"
+                data-page="dashboard"
+            >
+                🏠 Dashboard
+            </button>
+
+            <button
+                class="nav-item"
+                data-page="body"
+            >
+                📊 Body Analysis
+            </button>
+
+            <button
+                class="nav-item"
+                data-page="workout"
+            >
+                🏋️ Workout Plan
+            </button>
+
+            <button
+                class="nav-item"
+                data-page="diet"
+            >
+                🥗 Diet Plan
+            </button>
+
+            <button
+                class="nav-item"
+                data-page="tracking"
+            >
+                📈 Progress Tracking
+            </button>
+
+            <button
+                class="nav-item"
+                data-page="assignment"
+            >
+                📝 Assignment
+            </button>
+
+            <button
+                class="nav-item"
+                data-page="admin"
+            >
+                ⚙️ Admin Panel
+            </button>
+
+        </nav>
+
+
+        <button
+            id="logoutBtn"
+            class="logout"
+        >
+            🚪 Logout
+        </button>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <button
+                id="menuBtn"
+                class="menu-btn"
+            >
+                ☰
+            </button>
+
+            <div>
+
+                <h2 id="pageTitle">
+                    Dashboard
+                </h2>
+
+                <p id="welcomeText">
+                    Welcome back!
+                </p>
+
+            </div>
+
+
+            <div class="top-right">
+
+                <button
+                    id="notificationBtn"
+                    class="icon-btn"
+                >
+                    🔔
+                </button>
+
+                <div
+                    id="avatar"
+                    class="avatar"
+                >
+                    U
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= DASHBOARD ================= -->
+
+        <section
+            id="page-dashboard"
+            class="page-section active"
+        >
+
+            <div class="hero">
+
+                <div>
+
+                    <span class="eyebrow">
+                        AI FITNESS COACH
+                    </span>
+
+                    <h1>
+                        Build a healthier you,
+                        one day at a time.
+                    </h1>
+
+                    <p>
+                        Personalized diet and workout plans
+                        using body analysis, your goals,
+                        and continuous tracking.
+                    </p>
+
+                    <button
+                        class="primary"
+                        data-go="body"
+                    >
+                        Start Body Analysis →
+                    </button>
+
+                </div>
+
+                <div class="hero-icon">
+                    🏋️
+                </div>
+
+            </div>
+
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <span>
+                        Current Weight
+                    </span>
+
+                    <strong id="dashWeight">
+                        70 kg
+                    </strong>
+
+                    <small>
+                        Target: 65 kg
+                    </small>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span>
+                        BMI
+                    </span>
+
+                    <strong id="dashBmi">
+                        23.5
+                    </strong>
+
+                    <small>
+                        Healthy range
+                    </small>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span>
+                        Weekly Goal
+                    </span>
+
+                    <strong>
+                        4 / 5
+                    </strong>
+
+                    <small>
+                        Workouts completed
+                    </small>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span>
+                        Progress
+                    </span>
+
+                    <strong>
+                        78%
+                    </strong>
+
+                    <small>
+                        Overall consistency
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="two-columns">
+
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <h3>
+                            Today's Workout
+                        </h3>
+
+                        <button
+                            class="link-btn"
+                            data-go="workout"
+                        >
+                            View plan
+                        </button>
+
+                    </div>
+
+
+                    <div class="workout-row">
+
+                        <div class="exercise-icon">
+                            🏃
+                        </div>
+
+                        <div class="exercise-info">
+
+                            <strong>
+                                Cardio
+                            </strong>
+
+                            <p>
+                                20 min brisk walk
+                            </p>
+
+                        </div>
+
+                        <button
+                            class="complete-btn"
+                            data-complete="Cardio"
+                        >
+                            Complete
+                        </button>
+
+                    </div>
+
+
+                    <div class="workout-row">
+
+                        <div class="exercise-icon">
+                            💪
+                        </div>
+
+                        <div class="exercise-info">
+
+                            <strong>
+                                Strength
+                            </strong>
+
+                            <p>
+                                Squats · Push-ups · Plank
+                            </p>
+
+                        </div>
+
+                        <button
+                            class="complete-btn"
+                            data-complete="Strength"
+                        >
+                            Complete
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <h3>
+                            Quick Actions
+                        </h3>
+
+                    </div>
+
+                    <div class="quick-actions">
+
+                        <button data-go="body">
+                            📊 Body Analysis
+                        </button>
+
+                        <button data-go="diet">
+                            🥗 Diet Plan
+                        </button>
+
+                        <button data-go="tracking">
+                            📈 Add Progress
+                        </button>
+
+                        <button data-go="assignment">
+                            📝 Assignment
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= BODY ANALYSIS ================= -->
+
+        <section
+            id="page-body"
+            class="page-section"
+        >
+
+            <div class="section-heading">
+
+                <span class="eyebrow">
+                    PERSONALIZATION
+                </span>
+
+                <h1>
+                    Body Analysis
+                </h1>
+
+                <p>
+                    Enter your details and we'll calculate
+                    your BMI and fitness profile.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <form
+                    id="bodyForm"
+                    class="form-grid"
+                >
+
+                    <label>
+                        Age
+
+                        <input
+                            id="age"
+                            type="number"
+                            min="12"
+                            max="100"
+                            required
+                        >
+
+                    </label>
+
+
+                    <label>
+                        Gender
+
+                        <select
+                            id="gender"
+                            required
+                        >
+
+                            <option value="">
+                                Select
+                            </option>
+
+                            <option>
+                                Male
+                            </option>
+
+                            <option>
+                                Female
+                            </option>
+
+                            <option>
+                                Other
+                            </option>
+
+                        </select>
+
+                    </label>
+
+
+                    <label>
+                        Height (cm)
+
+                        <input
+                            id="height"
+                            type="number"
+                            placeholder="170"
+                            required
+                        >
+
+                    </label>
+
+
+                    <label>
+                        Weight (kg)
+
+                        <input
+                            id="weight"
+                            type="number"
+                            step="0.1"
+                            placeholder="70"
+                            required
+                        >
+
+                    </label>
+
+
+                    <label>
+                        Goal
+
+                        <select
+                            id="goal"
+                            required
+                        >
+
+                            <option value="">
+                                Select goal
+                            </option>
+
+                            <option>
+                                Weight Loss
+                            </option>
+
+                            <option>
+                                Muscle Gain
+                            </option>
+
+                            <option>
+                                Maintain Fitness
+                            </option>
+
+                        </select>
+
+                    </label>
+
+
+                    <label>
+                        Activity Level
+
+                        <select
+                            id="activity"
+                            required
+                        >
+
+                            <option value="">
+                                Select activity
+                            </option>
+
+                            <option>
+                                Sedentary
+                            </option>
+
+                            <option>
+                                Lightly Active
+                            </option>
+
+                            <option>
+                                Moderately Active
+                            </option>
+
+                            <option>
+                                Very Active
+                            </option>
+
+                        </select>
+
+                    </label>
+
+
+                    <div class="form-actions">
+
+                        <button
+                            class="primary"
+                            type="submit"
+                        >
+                            Analyze My Body
+                        </button>
+
+                        <button
+                            class="secondary"
+                            type="reset"
+                        >
+                            Reset
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <div
+                id="bodyResult"
+                class="result-grid hidden"
+            >
+
+                <div class="result-card">
+
+                    <span>
+                        BMI
+                    </span>
+
+                    <strong id="resultBmi">
+                        --
+                    </strong>
+
+                    <small id="bmiLabel">
+                        --
+                    </small>
+
+                </div>
+
+
+                <div class="result-card">
+
+                    <span>
+                        Estimated Calories
+                    </span>
+
+                    <strong id="resultCalories">
+                        --
+                    </strong>
+
+                    <small>
+                        daily target
+                    </small>
+
+                </div>
+
+
+                <div class="result-card">
+
+                    <span>
+                        Recommended Goal
+                    </span>
+
+                    <strong id="resultGoal">
+                        --
+                    </strong>
+
+                    <small>
+                        based on profile
+                    </small>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= WORKOUT ================= -->
+
+        <section
+            id="page-workout"
+            class="page-section"
+        >
+
+            <div class="section-heading">
+
+                <span class="eyebrow">
+                    YOUR PLAN
+                </span>
+
+                <h1>
+                    Workout Plan
+                </h1>
+
+                <p>
+                    Simple exercises designed around
+                    your fitness goal.
+                </p>
+
+            </div>
+
+
+            <div class="plan-list">
+
+                <div class="card plan-item">
+
+                    <div class="big-icon">
+                        🏃
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Cardio — 20 min
+                        </h3>
+
+                        <p>
+                            Brisk walk, cycling or light jogging.
+                        </p>
+
+                    </div>
+
+                    <button
+                        class="primary small"
+                        data-complete="Cardio"
+                    >
+                        Mark Done
+                    </button>
+
+                </div>
+
+
+                <div class="card plan-item">
+
+                    <div class="big-icon">
+                        🦵
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Squats — 3 × 12
+                        </h3>
+
+                        <p>
+                            Keep your back straight and control
+                            the movement.
+                        </p>
+
+                    </div>
+
+                    <button
+                        class="primary small"
+                        data-complete="Squats"
+                    >
+                        Mark Done
+                    </button>
+
+                </div>
+
+
+                <div class="card plan-item">
+
+                    <div class="big-icon">
+                        💪
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Push-ups — 3 × 10
+                        </h3>
+
+                        <p>
+                            Use a comfortable variation if needed.
+                        </p>
+
+                    </div>
+
+                    <button
+                        class="primary small"
+                        data-complete="Push-ups"
+                    >
+                        Mark Done
+                    </button>
+
+                </div>
+
+
+                <div class="card plan-item">
+
+                    <div class="big-icon">
+                        🧘
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Plank — 3 × 30 sec
+                        </h3>
+
+                        <p>
+                            Brace your core and keep your
+                            body aligned.
+                        </p>
+
+                    </div>
+
+                    <button
+                        class="primary small"
+                        data-complete="Plank"
+                    >
+                        Mark Done
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= DIET ================= -->
+
+        <section
+            id="page-diet"
+            class="page-section"
+        >
+
+            <div class="section-heading">
+
+                <span class="eyebrow">
+                    NUTRITION
+                </span>
+
+                <h1>
+                    Diet Plan
+                </h1>
+
+                <p>
+                    A balanced sample day to support
+                    your fitness journey.
+                </p>
+
+            </div>
+
+
+            <div class="diet-grid">
+
+                <div class="card meal">
+
+                    <span class="meal-time">
+                        BREAKFAST
+                    </span>
+
+                    <h3>
+                        Oats & Eggs
+                    </h3>
+
+                    <p>
+                        Oats with banana + 2 boiled eggs
+                        + water.
+                    </p>
+
+                    <strong>
+                        ~450 kcal
+                    </strong>
+
+                </div>
+
+
+                <div class="card meal">
+
+                    <span class="meal-time">
+                        LUNCH
+                    </span>
+
+                    <h3>
+                        Chicken Rice Bowl
+                    </h3>
+
+                    <p>
+                        Grilled chicken, rice, salad
+                        and yogurt.
+                    </p>
+
+                    <strong>
+                        ~600 kcal
+                    </strong>
+
+                </div>
+
+
+                <div class="card meal">
+
+                    <span class="meal-time">
+                        SNACK
+                    </span>
+
+                    <h3>
+                        Fruit & Nuts
+                    </h3>
+
+                    <p>
+                        One seasonal fruit +
+                        a small handful of nuts.
+                    </p>
+
+                    <strong>
+                        ~250 kcal
+                    </strong>
+
+                </div>
+
+
+                <div class="card meal">
+
+                    <span class="meal-time">
+                        DINNER
+                    </span>
+
+                    <h3>
+                        Protein & Vegetables
+                    </h3>
+
+                    <p>
+                        Grilled protein with vegetables
+                        and a light carb.
+                    </p>
+
+                    <strong>
+                        ~500 kcal
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= TRACKING ================= -->
+
+        <section
+            id="page-tracking"
+            class="page-section"
+        >
+
+            <div class="section-heading">
+
+                <span class="eyebrow">
+                    CONTINUOUS TRACKING
+                </span>
+
+                <h1>
+                    Progress Tracking
+                </h1>
+
+                <p>
+                    Record your latest weight and
+                    see your history.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <form
+                    id="progressForm"
+                    class="inline-form"
+                >
+
+                    <label>
+                        Weight (kg)
+
+                        <input
+                            id="progressWeight"
+                            type="number"
+                            step="0.1"
+                            required
+                        >
+
+                    </label>
+
+
+                    <label>
+                        Steps
+
+                        <input
+                            id="progressSteps"
+                            type="number"
+                            placeholder="8000"
+                            required
+                        >
+
+                    </label>
+
+
+                    <button
+                        class="primary"
+                        type="submit"
+                    >
+                        Add Progress
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <h3>
+                        Progress History
+                    </h3>
+
+                    <button
+                        id="clearProgress"
+                        class="link-btn danger"
+                    >
+                        Clear history
+                    </button>
+
+                </div>
+
+
+                <div id="progressList">
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ASSIGNMENT ================= -->
+
+        <section
+            id="page-assignment"
+            class="page-section"
+        >
+
+            <div class="assignment-status">
+                <span id="assignmentStatus">
+                    Not Submitted
+                </span>
+            </div>
+
+
+            <div class="section-heading">
+
+                <span class="eyebrow">
+                    BATCH-10
+                </span>
+
+                <h1>
+                    Assignment Details
+                </h1>
+
+            </div>
+
+
+            <div class="assignment-info">
+
+                <div>
+
+                    <span>
+                        Product Name
+                    </span>
+
+                    <strong>
+                        AI Fitness Coach
+                        (With Admin Panel)
+                        (Batch-10)
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Due Date
+                    </span>
+
+                    <strong>
+                        Aug 9, 2026
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <h2 class="subheading">
+                Objective
+            </h2>
+
+
+            <div class="card objective">
+
+                AI Fitness Coach is an AI-powered platform
+                delivering personalized diet and workout plans
+                using body analysis, user goals, and continuous
+                tracking, now extended with a robust Admin Panel
+                for monitoring, control, and optimization.
+
+            </div>
+
+
+            <h2 class="subheading">
+                Reference Links
+            </h2>
+
+
+            <div class="card reference">
+
+                <a
+                    href="https://drive.google.com/file/d/IGtX-U0IkttpEtPVnRvI2NNgxwBC8RSfF/view?usp=sharing"
+                    target="_blank"
+                >
+                    Open Google Drive Reference ↗
+                </a>
+
+            </div>
+
+
+            <div class="card submit-card">
+
+                <h3>
+                    Submit Assignment
+                </h3>
+
+                <p>
+                    Fill in the submission details.
+                </p>
+
+
+                <form id="assignmentForm">
+
+                    <div class="form-grid">
+
+                        <label>
+                            Student Name
+
+                            <input
+                                id="studentName"
+                                type="text"
+                                required
+                            >
+
+                        </label>
+
+
+                        <label>
+                            Student Email
+
+                            <input
+                                id="studentEmail"
+                                type="email"
+                                required
+                            >
+
+                        </label>
+
+
+                        <label class="full-field">
+                            Project / GitHub Link
+
+                            <input
+                                id="projectLink"
+                                type="url"
+                                placeholder="https://github.com/username/project"
+                                required
+                            >
+
+                        </label>
+
+
+                        <label class="full-field">
+
+                            Comments
+
+                            <textarea
+                                id="comments"
+                                rows="4"
+                                placeholder="Optional comments"
+                            ></textarea>
+
+                        </label>
+
+
+                        <div class="form-actions full-field">
+
+                            <button
+                                class="primary"
+                                type="submit"
+                            >
+                                Submit Assignment
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ADMIN ================= -->
+
+        <section
+            id="page-admin"
+            class="page-section"
+        >
+
+            <div class="section-heading">
+
+                <span class="eyebrow">
+                    ADMINISTRATION
+                </span>
+
+                <h1>
+                    Admin Panel
+                </h1>
+
+                <p>
+                    Monitor users, assignments and
+                    platform activity.
+                </p>
+
+            </div>
+
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <span>
+                        Total Users
+                    </span>
+
+                    <strong id="userCount">
+                        1
+                    </strong>
+
+                    <small>
+                        registered locally
+                    </small>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span>
+                        Assignments
+                    </span>
+
+                    <strong id="assignmentCount">
+                        0
+                    </strong>
+
+                    <small>
+                        submitted
+                    </small>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span>
+                        Completed Workouts
+                    </span>
+
+                    <strong id="workoutCount">
+                        0
+                    </strong>
+
+                    <small>
+                        completed
+                    </small>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span>
+                        System Status
+                    </span>
+
+                    <strong>
+                        Online
+                    </strong>
+
+                    <small>
+                        all systems operational
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <h3>
+                        Recent Activity
+                    </h3>
+
+                    <button
+                        class="secondary small"
+                        id="refreshAdmin"
+                    >
+                        Refresh
+                    </button>
+
+                </div>
+
+
+                <div id="activityList">
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- TOAST -->
+
+<div id="toast" class="toast"></div>
+
+
+<script src="./app.js"></script>
+
+</body>
+</html>
